@@ -60,7 +60,7 @@ Prior art (the pre-union `Result<T>`, parser vocabulary, and test matrices this 
 - xUnit v3 on MTP requires `<OutputType>Exe</OutputType>` on test projects (lives in `tests/Directory.Build.props`).
 - IDE0005 in build mode requires `GenerateDocumentationFile=true` — tests keep doc generation on and suppress CS1591 instead. Don't invert that trade.
 - **ReSharper/Rider do not understand C# 15 unions** (even EAP builds) — union-related squiggles are visual noise. The compiler is the truth; never alter working union code to appease R#.
-- **BenchmarkDotNet 0.15.x does not recognize the net11.0 preview moniker** — the default out-of-process toolchain crashes in SDK validation. The benchmarks bake `InProcessEmitToolchain` into their config; revisit when BDN learns .NET 11.
+- **BenchmarkDotNet floats on `0.16.*-*`** — 0.15.x cannot resolve the net11.0 moniker; 0.16 previews can, so the benchmarks run on BDN's default out-of-process toolchain. Its project lookup matches the `.csproj` by assembly name, so `benchmarks/Directory.Build.props` opts the exe out of brand injection (`AssemblyName=$(MSBuildProjectName)`); never re-brand it.
 - **.NET 11 escape analysis stack-allocates single-frame boxes** — a micro-benchmark that constructs and consumes a boxing type in one frame reports 0 B allocated. Force escape with `[MethodImpl(MethodImplOptions.NoInlining)]` factory boundaries when the design question is about values crossing method boundaries.
 
 ## House Style

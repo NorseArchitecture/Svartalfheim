@@ -5,18 +5,20 @@
 			BenchmarkDotNet shapes: benchmark classes are public and unsealed (BDN derives
 			from them) and benchmark methods are instance methods (CA1822). XML-doc
 			obligation stays a src/ law (CS1591).
+
+			AssemblyName opts out of the brand injection: BDN's out-of-process toolchain
+			locates the .csproj by assembly name, so the two must match. RootNamespace keeps
+			the brand; the exe is never packed, so nothing downstream sees the name.
 		-->
 		<IsPackable>false</IsPackable>
 		<NoWarn>$(NoWarn);CA1822;CS1591</NoWarn>
 		<OutputType>Exe</OutputType>
+		<AssemblyName>$(MSBuildProjectName)</AssemblyName>
 	</PropertyGroup>
 	<ItemGroup>
-		<PackageReference Include="BenchmarkDotNet" Version="*" />
+		<PackageReference Include="BenchmarkDotNet" Version="0.16.*-*" />
 		<Using Include="BenchmarkDotNet.Attributes" />
-		<Using Include="BenchmarkDotNet.Configs" />
-		<Using Include="BenchmarkDotNet.Jobs" />
 		<Using Include="BenchmarkDotNet.Running" />
-		<Using Include="BenchmarkDotNet.Toolchains.InProcess.Emit" />
 		<Using Include="System.Globalization" />
 		<Using Include="System.Runtime.CompilerServices" />
 	</ItemGroup>
