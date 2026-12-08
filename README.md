@@ -30,7 +30,7 @@ dotnet build Svartalfheim.slnx   # warnings are errors — a single warning fail
 dotnet test Svartalfheim.slnx    # xUnit v3 + Shouldly on Microsoft.Testing.Platform
 ```
 
-Requires the .NET 11 preview SDK pinned by `global.json`. The realm builds standalone — it is its own clone target, not only a Bifröst submodule.
+Requires the .NET 11 SDK pinned by `global.json`. The realm builds standalone — it is its own clone target, not only a Bifröst submodule.
 
 Evidence rigs: [`benchmarks/Primitives.Benchmarks`](benchmarks/Primitives.Benchmarks) (BenchmarkDotNet — storage, dispatch, allocation, identifier, and combinator cost, run manually in Release; the engines cut's before-and-after tables are the pathway spec's §10) and [`tests/smoke/Primitives.Aot.Smoke`](tests/smoke/Primitives.Aot.Smoke) (the pathway must survive `PublishAot` with zero warnings and exit 0; needs the VS C++ build tools).
 

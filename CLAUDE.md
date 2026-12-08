@@ -36,7 +36,7 @@ Prior art (the pre-union `Result<T>`, parser vocabulary, and test matrices this 
 - `dotnet build Svartalfheim.slnx` — warnings are errors (WarningLevel 9999, EnforceCodeStyleInBuild); a single warning fails.
 - `dotnet test Svartalfheim.slnx` — xUnit v3 + Shouldly on Microsoft.Testing.Platform. **VSTest `--filter` does NOT work** — use `dotnet test tests/Primitives.Tests -- --filter-class "*.ResultTests"`.
 - **NEVER `dotnet test` a test project containing zero tests** — xUnit v3 fails the run.
-- SDK pinned by `global.json`: `11.0.100-` prerelease, rollForward latestFeature; `LangVersion=preview`.
+- SDK pinned by `global.json`: `11.0.100`, rollForward latestFeature; `LangVersion=preview`.
 - Benchmarks (manual, Release): `dotnet run -c Release --project benchmarks/Primitives.Benchmarks -- --filter *`. `DispatchBenchmarks` measures the gateway against a direct `Cast.Scalar<T>` call (the forge's wrapping tax); `IdentifierBenchmarks` the four identifier doors. Findings are court filings — file them as amendments to the pathway spec in Glitnir, never as loose notes.
 - AOT smoke: `dotnet publish tests/smoke/Primitives.Aot.Smoke -c Release`, then run the native exe — zero AOT warnings and exit 0 required. It is also the proof that the engines' static archives link. Needs the VS "Desktop development with C++" workload on Windows; `dotnet run` on the same project is the CoreCLR half of the proof where that workload is missing.
 

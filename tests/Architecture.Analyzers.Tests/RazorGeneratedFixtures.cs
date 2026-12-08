@@ -7,7 +7,7 @@ namespace Norse.Architecture.Analyzers.Tests;
 /// never committed:
 ///
 /// 1. `fixture.csproj` - `Microsoft.NET.Sdk.Razor`, `TargetFramework=net11.0`, `Nullable=enable`,
-///    `EmitCompilerGeneratedFiles=true`, `PackageReference Microsoft.AspNetCore.Components.Web 11.*-*`.
+///    `EmitCompilerGeneratedFiles=true`, `PackageReference Microsoft.AspNetCore.Components.Web 11.*`.
 /// 2. `StubForm.cs` (the seam-shape stub - `protected EditContext EditContextFor(object request)`,
 ///    the same name Asgard's real seam uses; Svartalfheim can never reference Asgard, so the fixture
 ///    stubs the shape instead of the type), `ViolatingForm.razor` (`@inherits Fixture.StubForm` +
